@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filmlar va Seriallar - StreamVibe</title>
+    <meta name="description" content="StreamVibe — barcha janrlardagi filmlar va seriallarni kashf eting." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  </head>
+  <body>
+    <!-- Sarlavha -->
+    <header>
+      <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+      <nav class="desktop-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="movies.html" class="active">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html">Obuna</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-theme" onclick="toggleTheme()" title="Mavzuni almashtirish">
+          <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+        <button class="btn-search" onclick="openSearch()" title="Qidirish">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-burger" onclick="openMenu()" title="Menyu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobil menyu -->
+    <div id="mobile-menu">
+      <div class="mobile-menu-header">
+        <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+        <button class="btn-close-menu" onclick="closeMenu()">✕</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="movies.html" class="active">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html">Obuna</a>
+      </nav>
+    </div>
+    <div id="menu-backdrop" onclick="closeMenu()"></div>
+
+    <!-- Qidiruv -->
+    <div id="search-overlay">
+      <div class="search-box">
+        <div class="search-box-header">
+          <h2>Qidirish</h2>
+          <button class="btn-close-search" onclick="closeSearch()">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" placeholder="Film, serial yoki kategoriya qidiring..." />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" style="margin-top: 20px">
+        <img src="./images/hero_bg.jpg" alt="Filmlar qahramoni" />
+        <div class="hero-gradient"></div>
+      </section>
+
+      <!-- Filmlar bo'limi -->
+      <div class="section-divider">
+        <h2>Filmlar</h2>
+        <div class="section-divider-line"></div>
+      </div>
+
+      <!-- Janrlar -->
+      <div class="card-section">
+        <div class="card-section-header">
+          <h3>Janrlarimiz</h3>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar snap-x">
+          <a href="movies.html" class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start">
+            <div class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative">
+              <img src="./images/category_adventure.png" alt="Sarguzasht" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Sarguzasht</span>
+              <span class="text-gray-500 group-hover:text-red-500 transition duration-300">→</span>
+            </div>
+          </a>
+
+          <a href="movies.html" class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start">
+            <div class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative">
+              <img src="./images/category_comedy.png" alt="Komediya" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Komediya</span>
+              <span class="text-gray-500 group-hover:text-red-500 transition duration-300">→</span>
+            </div>
+          </a>
+
+          <a href="movies.html" class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start">
+            <div class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative">
+              <img src="./images/category_drama.png" alt="Drama" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Drama</span>
+              <span class="text-gray-500 group-hover:text-red-500 transition duration-300">→</span>
+            </div>
+          </a>
+
+          <a href="movies.html" class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start">
+            <div class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative">
+              <img src="./images/category_horror.png" alt="Qo'rqinchli" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Qo'rqinchli</span>
+              <span class="text-gray-500 group-hover:text-red-500 transition duration-300">→</span>
+            </div>
+          </a>
+
+          <a href="movies.html" class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start">
+            <div class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative">
+              <img src="./images/category_action.png" alt="Jangovar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Jangovar</span>
+              <span class="text-gray-500 group-hover:text-red-500 transition duration-300">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Top-10 filmlar -->
+      <div class="card-section">
+        <div class="card-section-header">
+          <h3>Janrlardagi Top 10 Mashhur Filmlar</h3>
+          <div class="slider-controls">
+            <button title="Orqaga">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <button title="Oldinga">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar snap-x">
+          <a href="javascript:void(0)" onclick="openModal('Qasoskorlar: Tugash O\'yini', './images/movie1.jpg', 'Ushbu film koinotni saqlab qolish uchun birlashgan qahramonlar haqida hikoya qiladi. Hayajonli janglar, kutilmagan burilishlar va epik yakun.', '1s 45d', '👁 20K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/movie1.jpg" alt="Film 1" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Qasoskorlar</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">1s 45d</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 20K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Joker', './images/movie2.jpg', 'Jamiyat tomonidan chetga surilgan insonning o\'zini topishi va anarxiya ramziga aylanishi haqida chuqur psixologik drama. Ajoyib aktyorlik mahorati.', '2s 15d', '👁 15K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/movie2.jpg" alt="Film 2" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Joker</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">2s 15d</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 15K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Inception', './images/movie3.jpg', 'Tushlar ichiga kirib, ma\'lumot o\'g\'irlaydigan maxsus jamoaning eng qiyin topshirig\'i. Aqlbovar qilmaydigan vizual effektlar va murakkab syujet.', '2s 05d', '👁 10K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/movie3.jpg" alt="Film 3" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Inception</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">2s 05d</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 10K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Interstellar', './images/movie4.jpg', 'Insoniyatni qutqarish uchun yangi yashash joyi qidirib yulduzlararo sayohatga chiqqan astronavtlar haqida ilmiy-fantastik doston. Kosmos sirlari.', '1s 50d', '👁 30K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/movie4.jpg" alt="Film 4" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Interstellar</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">1s 50d</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 30K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('The Matrix', './images/movie5.jpg', 'Haqiqat aslidami yoki virtual olamdami? Neo o\'zining kimligini va dunyoning asl qiyofasini kashf etadigan kiberpunk klassikasi.', '2s 30d', '👁 25K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/movie5.jpg" alt="Film 5" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">The Matrix</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">2s 30d</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 25K</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Seriallar bo'limi -->
+      <div class="section-divider">
+        <h2>Seriallar</h2>
+        <div class="section-divider-line"></div>
+      </div>
+
+      <!-- Trend seriallar -->
+      <div class="card-section">
+        <div class="card-section-header">
+          <h3>Hozir Trend Seriallar</h3>
+          <div class="slider-controls">
+            <button title="Orqaga">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <button title="Oldinga">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar snap-x">
+          <a href="javascript:void(0)" onclick="openModal('Stranger Things', './images/show1.jpg', 'Kichik shaharchada yuz berayotgan g\'ayritabiiy hodisalar, parallel olam va sirlarni ochishga urinayotgan bolalar guruhining sarguzashtlari.', '4 Fasl', '👁 40K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/show1.jpg" alt="Serial 1" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Stranger Things</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">4 Fasl</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 40K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('The Boys', './images/show2.jpg', 'Superqahramonlar aslida qanday bo\'lishi haqida o\'tkir satira. Korporatsiya tomonidan boshqariladigan "qahramonlar" va ularga qarshi kurashuvchilar.', '2 Fasl', '👁 12K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/show2.jpg" alt="Serial 2" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">The Boys</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">2 Fasl</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 12K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Breaking Bad', './images/show3.jpg', 'Oddiy kimyo o\'qituvchisining narkobaron darajasigacha ko\'tarilishi haqida unutilmas kriminal drama. Har bir qismi hayajonga to\'la.', '6 Fasl', '👁 80K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/show3.jpg" alt="Serial 3" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Breaking Bad</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">6 Fasl</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 80K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Loki', './images/show4.jpg', 'Yolg\'on xudosi Loki o\'zining vaqt bo\'ylab qiziqarli va xavfli sarguzashtlarini davom ettiradi. Marvel olamining yangi qirralari.', '1 Fasl', '👁 5K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/show4.jpg" alt="Serial 4" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Loki</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">1 Fasl</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 5K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="javascript:void(0)" onclick="openModal('Money Heist', './images/show5.jpg', 'Tarixdagi eng katta talonchilikni rejalashtirgan "Professor" va uning jamoasining aqlbovar qilmas rejasi. Ispancha olovli ehtiroslar.', '3 Fasl', '👁 22K')" class="flex-none w-[220px] md:w-[260px] relative group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(229,9,20,0.4)] rounded-xl overflow-hidden cursor-pointer snap-start border border-[#262626] hover:border-red-600">
+            <div class="h-[320px] w-full bg-[#1a1a1a]"><img src="./images/show5.jpg" alt="Serial 5" class="w-full h-full object-cover group-hover:opacity-60 transition duration-300" /></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 flex flex-col gap-2 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <h4 class="text-white font-bold text-lg leading-tight truncate">Money Heist</h4>
+              <div class="flex justify-between items-center">
+                <span class="bg-[#e50914] text-white text-xs font-bold px-2 py-1 rounded">3 Fasl</span>
+                <span class="text-gray-300 text-xs font-semibold">👁 22K</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <section class="section-cta">
+        <div class="cta-box">
+          <img src="./images/bg_cta.jpg" alt="CTA" />
+          <div class="cta-content">
+            <h2>Bugun bepul sinovni boshlang!</h2>
+            <p>Tomosha qilishga tayyormisiz? Obunangizni boshlash uchun emailingizni kiriting.</p>
+            <a href="subscriptions.html" class="btn-red">Bepul Sinovni Boshlash</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pastki qism -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+          <p>Filmlar va seriallarni istalgan vaqt, istalgan joyda tomosha qilish uchun eng yaxshi streaming platforma.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Bosh sahifa</h4>
+            <a href="#">Imkoniyatlar</a>
+            <a href="#">Narxlar</a>
+          </div>
+          <div class="footer-col">
+            <h4>Yordam</h4>
+            <a href="support.html">FAQ</a>
+            <a href="support.html">Biz bilan bog'laning</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 StreamVibe, Barcha huquqlar himoyalangan</p>
+        <div class="footer-bottom-links">
+          <a href="#">Shartlar</a>
+          <a href="#">Maxfiylik</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4">
+      <!-- Backdrop -->
+      <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop" onclick="closeModal()"></div>
+      
+      <!-- Modal Content -->
+      <div class="relative w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row transform transition-all scale-95 opacity-0 z-10" id="modal-content">
+        
+        <!-- Close button -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 z-20 p-2 bg-black/60 hover:bg-red-600 rounded-full text-white transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+
+        <!-- Left: Image -->
+        <div class="w-full md:w-5/12 h-[300px] md:h-auto relative">
+          <img id="modal-img" src="" alt="Poster" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#141414] md:bg-gradient-to-r md:from-transparent md:to-[#141414] to-transparent"></div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="w-full md:w-7/12 p-6 md:p-10 flex flex-col justify-center">
+          <div class="flex items-center gap-3 mb-4">
+            <span id="modal-meta" class="text-sm text-gray-400 font-medium"></span>
+          </div>
+          
+          <h2 id="modal-title" class="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">Title</h2>
+          
+          <div class="p-5 bg-[#1a1a1a] rounded-xl border border-[#262626] relative shadow-inner">
+            <p id="modal-desc" class="text-gray-300 leading-relaxed font-light text-sm md:text-base"></p>
+          </div>
+          
+          <div class="mt-8 flex gap-4">
+            <button class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 md:py-4 rounded-xl font-bold transition-colors flex justify-center items-center gap-2 shadow-[0_4px_14px_0_rgba(229,9,20,0.39)]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z" /></svg>
+              Tomosha qilish
+            </button>
+            <button class="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center border border-[#262626] hover:bg-[#262626] hover:border-gray-500 text-white rounded-xl transition-all shadow-sm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m7-7H5"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openModal(title, imgSrc, desc, duration, views) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-img').src = imgSrc;
+        document.getElementById('modal-desc').textContent = desc;
+        document.getElementById('modal-meta').textContent = duration + ' • ' + views;
+        
+        const modal = document.getElementById('ai-modal');
+        const content = document.getElementById('modal-content');
+        const backdrop = document.getElementById('modal-backdrop');
+        
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        
+        // Animatsiya
+        setTimeout(() => {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          
+          content.classList.remove('scale-95', 'opacity-0');
+          content.classList.add('scale-100', 'opacity-100');
+        }, 10);
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('ai-modal');
+        const content = document.getElementById('modal-content');
+        const backdrop = document.getElementById('modal-backdrop');
+        
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 300);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVibe - Bosh sahifa</title>
+    <meta
+      name="description"
+      content="StreamVibe - Sevimli filmlar va seriallaringizni istalgan vaqt, istalgan joyda tomosha qiling."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sarlavha -->
+    <header>
+      <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+      <nav class="desktop-nav">
+        <a href="index.html" class="active">Bosh sahifa</a>
+        <a href="movies.html">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html">Obuna</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="btn-theme"
+          onclick="toggleTheme()"
+          title="Mavzuni almashtirish"
+        >
+          <svg
+            class="icon-sun"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+            />
+          </svg>
+          <svg
+            class="icon-moon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+        <button class="btn-search" onclick="openSearch()" title="Qidirish">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-burger" onclick="openMenu()" title="Menyu">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobil menyu -->
+    <div id="mobile-menu">
+      <div class="mobile-menu-header">
+        <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+        <button class="btn-close-menu" onclick="closeMenu()">✕</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="index.html" class="active">Bosh sahifa</a>
+        <a href="movies.html">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html">Obuna</a>
+      </nav>
+    </div>
+    <div id="menu-backdrop" onclick="closeMenu()"></div>
+
+    <!-- Qidiruv -->
+    <div id="search-overlay">
+      <div class="search-box">
+        <div class="search-box-header">
+          <h2>Qidirish</h2>
+          <button class="btn-close-search" onclick="closeSearch()">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Film, serial yoki kategoriya qidiring..."
+          />
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asosiy kontent -->
+    <main>
+      <!-- 1-bo'lim: Hero -->
+      <section class="hero">
+        <img src="./images/hero_bg.jpg" alt="Eng yaxshi streaming tajribasi" />
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+          <h1>Eng Yaxshi Streaming Tajribasi</h1>
+          <p>
+            StreamVibe — sevimli filmlar va seriallaringizni istalgan vaqt,
+            istalgan joyda tomosha qilish uchun eng yaxshi platforma.
+          </p>
+          <a href="movies.html" class="btn-red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 3l14 9-14 9V3z" />
+            </svg>
+            Tomosha Boshlash
+          </a>
+        </div>
+      </section>
+
+      <!-- 2-bo'lim: Kategoriyalar -->
+      <section class="section-categories">
+        <div class="section-header">
+          <div>
+            <h2>Keng kategoriyalar to'plamini kashf eting</h2>
+            <p>
+              Kulgi uchun komediya, o'ylash uchun drama yoki yangi narsa
+              o'rganish uchun hujjatli filmlarni toping
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar snap-x">
+          <a
+            href="movies.html"
+            class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start"
+          >
+            <div
+              class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative"
+            >
+              <img
+                src="./images/category_action.png"
+                alt="Jangovar"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Jangovar</span>
+              <span
+                class="text-gray-500 group-hover:text-red-500 transition duration-300"
+                >→</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="movies.html"
+            class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start"
+          >
+            <div
+              class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative"
+            >
+              <img
+                src="./images/category_adventure.png"
+                alt="Sarguzasht"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Sarguzasht</span>
+              <span
+                class="text-gray-500 group-hover:text-red-500 transition duration-300"
+                >→</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="movies.html"
+            class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start"
+          >
+            <div
+              class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative"
+            >
+              <img
+                src="./images/category_comedy.png"
+                alt="Komediya"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Komediya</span>
+              <span
+                class="text-gray-500 group-hover:text-red-500 transition duration-300"
+                >→</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="movies.html"
+            class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start"
+          >
+            <div
+              class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative"
+            >
+              <img
+                src="./images/category_drama.png"
+                alt="Drama"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Drama</span>
+              <span
+                class="text-gray-500 group-hover:text-red-500 transition duration-300"
+                >→</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="movies.html"
+            class="flex-none w-[160px] md:w-[220px] bg-[#1a1a1a] border border-[#262626] hover:border-red-600 rounded-xl p-4 group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(229,9,20,0.3)] snap-start"
+          >
+            <div
+              class="h-[220px] md:h-[280px] w-full rounded-lg overflow-hidden mb-4 bg-black relative"
+            >
+              <img
+                src="./images/category_horror.png"
+                alt="Qo'rqinchli"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="flex justify-between items-center text-white font-bold">
+              <span>Qo'rqinchli</span>
+              <span
+                class="text-gray-500 group-hover:text-red-500 transition duration-300"
+                >→</span
+              >
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3-bo'lim: Qurilmalar -->
+      <section class="section-devices">
+        <h2>Har xil qurilmalarda streaming tajribasini taqdim etamiz.</h2>
+        <p class="subtitle">
+          StreamVibe bilan sevimli film va seriallaringizni istalgan vaqt,
+          istalgan joyda tomosha qiling. Platformamiz keng turdagi qurilmalar
+          bilan mos keladi.
+        </p>
+        <div class="devices-grid">
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>Smartfonlar</h3>
+            </div>
+            <p>
+              StreamVibe Android va iOS smartfonlar uchun optimallashtirilgan.
+              Ilovamizni Google Play yoki App Store dan yuklab oling.
+            </p>
+          </div>
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>Planshetlar</h3>
+            </div>
+            <p>
+              StreamVibe Android va iOS planshetlar uchun katta ekranga
+              moslashtirilgan chiroyli interfeys bilan optimallashtirilgan.
+            </p>
+          </div>
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>Smart TV</h3>
+            </div>
+            <p>
+              Asosiy TV platformalarida mavjud bo'lgan maxsus ilovamiz orqali
+              Smart TV'da to'liq StreamVibe tajribasidan bahramand bo'ling.
+            </p>
+          </div>
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>Noutbuklar</h3>
+            </div>
+            <p>
+              Brauzeringizda to'g'ridan-to'g'ri tomosha qiling yoki
+              optimallashtirilgan tajriba uchun ish stoli ilovasini yuklab
+              oling.
+            </p>
+          </div>
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>O'yin Konsollari</h3>
+            </div>
+            <p>
+              StreamVibe PlayStation va Xbox'da mavjud. Ilovani konsolingiz
+              do'konidan yuklab oling.
+            </p>
+          </div>
+          <div class="device-card">
+            <div class="device-card-header">
+              <div class="device-icon">
+                <img src="./images/Icon Container.svg" alt="" />
+              </div>
+              <h3>VR Shlemlari</h3>
+            </div>
+            <p>
+              StreamVibe'ning virtual voqelik qo'llab-quvvatlashi bilan film va
+              seriallarni butunlay yangi tarzda his qiling.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-bo'lim: Ko'p beriladigan savollar -->
+      <section class="section-faq">
+        <div class="faq-header">
+          <div>
+            <h2>Ko'p Beriladigan Savollar</h2>
+            <p>
+              Savollaringiz bormi? Javoblar bizda! StreamVibe haqidagi umumiy
+              savollarga javoblarni topish uchun FAQ bo'limini ko'rib chiqing.
+            </p>
+          </div>
+          <a
+            href="support.html"
+            class="btn-red"
+            style="text-decoration: none; padding: 16px 28px"
+            >Savol Berish</a
+          >
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-num">01</div>
+            <div class="faq-body">
+              <h3>StreamVibe nima?</h3>
+              <p>
+                StreamVibe — filmlar va seriallarni istalgan vaqt, istalgan
+                joyda on-demand tomosha qilish imkonini beruvchi streaming
+                xizmat.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-num">02</div>
+            <div class="faq-body">
+              <h3>Narxi qancha?</h3>
+              <p>
+                Oyiga $9.99 dan boshlanadigan bir nechta tariflar taklif etamiz.
+                To'liq ma'lumot uchun Obuna sahifasini ko'ring.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-num">03</div>
+            <div class="faq-body">
+              <h3>Qanday kontent mavjud?</h3>
+              <p>
+                So'nggi yangiliklar bilan birga barcha janrlarda minglab film va
+                TV seriallarimiz mavjud.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-num">04</div>
+            <div class="faq-body">
+              <h3>Qanday tomosha qilaman?</h3>
+              <p>
+                Ro'yxatdan o'ting, tarifni tanlang va darhol har qanday
+                qo'llab-quvvatlanadigan qurilmada tomosha qilishni boshlang.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-bo'lim: Bepul sinov -->
+      <section class="section-cta">
+        <div class="cta-box">
+          <img src="./images/bg_cta.jpg" alt="CTA foni" />
+          <div class="cta-content">
+            <h2>Bugun bepul sinovni boshlang!</h2>
+            <p>
+              Tomosha qilishga tayyormisiz? StreamVibe'ga qo'shiling va filmlar
+              va seriallarning keng kutubxonasiga kirish huquqiga ega bo'ling.
+            </p>
+            <a href="subscriptions.html" class="btn-red"
+              >Bepul Sinovni Boshlash</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pastki qism -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+          <p>
+            Filmlar va seriallarni istalgan vaqt, istalgan joyda tomosha qilish
+            uchun eng yaxshi streaming platforma.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Bosh sahifa</h4>
+            <a href="#">Imkoniyatlar</a>
+            <a href="#">Narxlar</a>
+          </div>
+          <div class="footer-col">
+            <h4>Yordam</h4>
+            <a href="support.html">FAQ</a>
+            <a href="support.html">Biz bilan bog'laning</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 StreamVibe, Barcha huquqlar himoyalangan</p>
+        <div class="footer-bottom-links">
+          <a href="#">Shartlar</a>
+          <a href="#">Maxfiylik</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

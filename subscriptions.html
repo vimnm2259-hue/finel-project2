@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obuna - StreamVibe</title>
+    <meta name="description" content="StreamVibe - O'zingizga mos obuna tarifini tanlang va bugun tomosha qilishni boshlang." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Sarlavha -->
+    <header>
+      <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+      <nav class="desktop-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="movies.html">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html" class="active">Obuna</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-theme" onclick="toggleTheme()" title="Mavzuni almashtirish">
+          <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+        <button class="btn-search" onclick="openSearch()" title="Qidirish">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-burger" onclick="openMenu()" title="Menyu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobil menyu -->
+    <div id="mobile-menu">
+      <div class="mobile-menu-header">
+        <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+        <button class="btn-close-menu" onclick="closeMenu()">✕</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="movies.html">Filmlar va Seriallar</a>
+        <a href="support.html">Yordam</a>
+        <a href="subscriptions.html" class="active">Obuna</a>
+      </nav>
+    </div>
+    <div id="menu-backdrop" onclick="closeMenu()"></div>
+
+    <!-- Qidiruv -->
+    <div id="search-overlay">
+      <div class="search-box">
+        <div class="search-box-header">
+          <h2>Qidirish</h2>
+          <button class="btn-close-search" onclick="closeSearch()">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" placeholder="Film, serial yoki kategoriya qidiring..." />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero matni -->
+      <div class="subs-hero">
+        <h1>O'zingizga mos tarifni tanlang</h1>
+        <p>StreamVibe'ga qo'shiling va ko'rish imkoniyatlaringizga moslashtirilgan moslashuvchan obuna variantlaridan birini tanlang. Bugun boshlang!</p>
+      </div>
+
+      <!-- Tariflar -->
+      <section class="plans-grid">
+        <div class="plan-card">
+          <h3>Asosiy Tarif</h3>
+          <p class="plan-desc">Byudjet doirasida ajoyib tajriba xohlaydigan alohida foydalanuvchilar uchun ideal.</p>
+          <div class="plan-price">
+            <span class="amount">$9.99</span>
+            <span class="period">/oy</span>
+          </div>
+          <div class="plan-buttons">
+            <button class="btn-outline">Bepul Sinov</button>
+            <button class="btn-red" style="flex: 1; border: none; cursor: pointer">Tarifni Tanlash</button>
+          </div>
+        </div>
+
+        <div class="plan-card popular">
+          <span class="plan-badge">MASHHUR</span>
+          <h3>Standart Tarif</h3>
+          <p class="plan-desc">Yaxshiroq sifat va ko'proq qurilmalar xohlaydigan kichik oilalar uchun eng yaxshi variant.</p>
+          <div class="plan-price">
+            <span class="amount">$12.99</span>
+            <span class="period">/oy</span>
+          </div>
+          <div class="plan-buttons">
+            <button class="btn-outline">Bepul Sinov</button>
+            <button class="btn-red" style="flex: 1; border: none; cursor: pointer">Tarifni Tanlash</button>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <h3>Premium Tarif</h3>
+          <p class="plan-desc">4K HDR va to'rtta bir vaqtdagi oqim bilan ultimate tajriba.</p>
+          <div class="plan-price">
+            <span class="amount">$14.99</span>
+            <span class="period">/oy</span>
+          </div>
+          <div class="plan-buttons">
+            <button class="btn-outline">Bepul Sinov</button>
+            <button class="btn-red" style="flex: 1; border: none; cursor: pointer">Tarifni Tanlash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tariflarni solishtirish -->
+      <section class="compare-section">
+        <h2>Tariflarimizni solishtiring va o'zingizga mosini toping</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Imkoniyatlar</th>
+                <th>Asosiy</th>
+                <th>Standart</th>
+                <th>Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bepul Sinov</td>
+                <td>7 Kun</td>
+                <td>7 Kun</td>
+                <td>7 Kun</td>
+              </tr>
+              <tr>
+                <td>Istalgan Vaqt Bekor Qilish</td>
+                <td><div class="check">✓ Ha</div></td>
+                <td><div class="check">✓ Ha</div></td>
+                <td><div class="check">✓ Ha</div></td>
+              </tr>
+              <tr>
+                <td>HDR / 4K</td>
+                <td><div class="cross">✕ Yo'q</div></td>
+                <td><div class="cross">✕ Yo'q</div></td>
+                <td><div class="check">✓ Ha</div></td>
+              </tr>
+              <tr>
+                <td>Bir vaqtdagi ekranlar</td>
+                <td>1</td>
+                <td>2</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>Yuklab olish va Oflayn ko'rish</td>
+                <td><div class="cross">✕ Yo'q</div></td>
+                <td><div class="check">✓ Ha</div></td>
+                <td><div class="check">✓ Ha</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pastki qism -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./images/Logo.svg" alt="StreamVibe" class="logo" />
+          <p>Filmlar va seriallarni istalgan vaqt, istalgan joyda tomosha qilish uchun eng yaxshi streaming platforma.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Bosh sahifa</h4>
+            <a href="#">Imkoniyatlar</a>
+            <a href="#">Narxlar</a>
+          </div>
+          <div class="footer-col">
+            <h4>Yordam</h4>
+            <a href="support.html">FAQ</a>
+            <a href="support.html">Biz bilan bog'laning</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 StreamVibe, Barcha huquqlar himoyalangan</p>
+        <div class="footer-bottom-links">
+          <a href="#">Shartlar</a>
+          <a href="#">Maxfiylik</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
